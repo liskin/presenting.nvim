@@ -71,7 +71,7 @@ Presenting.config = {
   },
   -- A function that configures the slide buffer.
   -- If you want custom settings write your own function that accepts a buffer id as argument.
-  configure_slide_buffer = function(buf) H.configure_slide_buffer(buf) end,
+  configure_slide_buffer = function(buf, win) H.configure_slide_buffer(buf, win) end,
 }
 --minidoc_afterlines_end
 
@@ -307,13 +307,14 @@ H.create_slide_view = function(state)
 
   state.slide_buf = vim.api.nvim_create_buf(false, true)
   state.slide_win = vim.api.nvim_open_win(state.slide_buf, true, window_config.slide)
-  Presenting.config.configure_slide_buffer(state.slide_buf)
-  H.set_slide_keymaps(state.slide_buf, Presenting.config.keymaps)
 
   -- Floating windows use NormalFloat by default. Use the regular editor colors instead.
   for _, win in ipairs({ state.background_win, state.footer_win, state.slide_win }) do
     vim.wo[win].winhighlight = "NormalFloat:Normal"
   end
+
+  Presenting.config.configure_slide_buffer(state.slide_buf, state.slide_win)
+  H.set_slide_keymaps(state.slide_buf, Presenting.config.keymaps)
 
   H.set_slide_content(state, 1)
 end
@@ -374,7 +375,7 @@ end
 
 ---@param buf integer
 ---@private
-H.configure_slide_buffer = function(buf)
+H.configure_slide_buffer = function(buf, _win)
   -- TODO: make this configurable via config
   vim.api.nvim_buf_set_option(buf, "buftype", "nofile")
   vim.api.nvim_buf_set_option(buf, "filetype", Presenting._state.filetype)

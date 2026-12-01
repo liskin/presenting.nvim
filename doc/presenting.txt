@@ -60,9 +60,10 @@ Default values:
       ["<CR>"] = function() Presenting.next() end,
       ["<BS>"] = function() Presenting.prev() end,
     },
-    -- A function that configures the slide buffer.
-    -- If you want custom settings write your own function that accepts a buffer id as argument.
-    configure_slide_buffer = function(buf) H.configure_slide_buffer(buf) end,
+    -- A function that configures the slide buffer/window.
+    -- If you want custom settings write your own function that accepts
+    -- a buffer id and a window id as arguments.
+    configure_slide_buffer = function(buf, win) H.configure_slide_buffer(buf, win) end,
   }
 <
 ------------------------------------------------------------------------------
